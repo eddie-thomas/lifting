@@ -13,6 +13,8 @@ export interface Workout {
   sets: number
   /** Suggested load in lb (per dumbbell for two-dumbbell moves). 0 = bodyweight or band. */
   weight: number
+  /** 1–5 body parts the exercise targets, e.g. ["glutes", "hamstrings"]. Missing on older entries. */
+  focus?: string[]
   /** Display / execution order within the day. */
   order: number
 }

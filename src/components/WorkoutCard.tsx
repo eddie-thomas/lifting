@@ -13,6 +13,7 @@ import CheckCircleRounded from "@mui/icons-material/CheckCircleRounded";
 import TimerOutlined from "@mui/icons-material/TimerOutlined";
 import BoltRounded from "@mui/icons-material/BoltRounded";
 import FitnessCenterRounded from "@mui/icons-material/FitnessCenterRounded";
+import AccessibilityNewRounded from "@mui/icons-material/AccessibilityNewRounded";
 import type { Workout } from "../types";
 
 interface Props {
@@ -47,6 +48,7 @@ const suggestedChipSx = {
 export default function WorkoutCard({ workout, active, done, onStart }: Props) {
   const [imgFailed, setImgFailed] = useState(false);
   const suggestedWeight = workout.weight > 0 ? workout.weight : null;
+  const focus = Array.isArray(workout.focus) ? workout.focus : [];
 
   return (
     <Paper
@@ -115,6 +117,24 @@ export default function WorkoutCard({ workout, active, done, onStart }: Props) {
               <Typography variant="caption">{workout.intensity}/9</Typography>
             </Box>
           </Box>
+
+          {focus.length > 0 && (
+            <Box
+              aria-label={`Focus: ${focus.join(", ")}`}
+              sx={{
+                display: "flex",
+                alignItems: "flex-start",
+                gap: 0.5,
+                mt: 0.5,
+                color: "text.secondary",
+              }}
+            >
+              <AccessibilityNewRounded sx={{ fontSize: 16, mt: "1px" }} />
+              <Typography variant="caption" sx={{ textTransform: "capitalize" }}>
+                {focus.join(" · ")}
+              </Typography>
+            </Box>
+          )}
         </Box>
 
         <IconButton
